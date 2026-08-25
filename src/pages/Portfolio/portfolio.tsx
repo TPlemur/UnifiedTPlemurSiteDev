@@ -10,6 +10,8 @@ import toyBox from '../../assets/Portfolio/toyboxCombined.gif'
 import Grimwood from '../../assets/Portfolio/Grimwood/grimwood.gif'
 import ferrous from '../../assets/Portfolio/ferrous/FerrousHawk.gif'
 
+import tempImg from '../../assets/PonderousLogo.png'
+
 function Portfolio() {
   const items = [
     {
@@ -22,7 +24,7 @@ function Portfolio() {
     {
       title: 'Quasar Escape',
       subtitle: 'Implemented compelling movement, and randomized planets.',
-      to: '/Chocolate',
+      to: '/Portfolio',
       image: QuasarEscape,
       previewImage: QuasarEscape,
     },
@@ -74,6 +76,13 @@ function Portfolio() {
       to: '/Portfolio',
       image: ferrous,
       previewImg: ferrous,
+    },
+    {
+      title: 'Server Admin',
+      subtitle: 'Creating a raspberry pi based server for all my data serving and 3d printing needs',
+      to: '/Portfolio',
+      image: tempImg,
+      previewImg: tempImg
     }
   ];
 

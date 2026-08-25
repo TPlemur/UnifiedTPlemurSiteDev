@@ -2,29 +2,37 @@ import * as React from 'react';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
-
+import Carousel from '../../components/Carousel';
 
 
 
 //import pictures
-// import Beacon from '../../assets/Portfolio/Vines/Beacon.gif'
-// import CamVines from '../../assets/Portfolio/Vines/CamVines.gif'
-// import Chirper from '../../assets/Portfolio/Vines/ChirperDeply.gif'
-// import CubeVines from '../../assets/Portfolio/Vines/CubeVines.gif'
+import HighlightReel from '../../assets/Portfolio/Vines/VinesHighlights.gif'
+// import VinesSplash from '../../assets/Portfolio/Vines/VinesSplash.jpg'
+
+//UI examples
 // import HUD from '../../assets/Portfolio/Vines/HUDdemo.gif'
 // import ItemWheelCropped from '../../assets/Portfolio/Vines/ItemWheelCropped.gif'
 // import ItemWheelWide from '../../assets/Portfolio/Vines/ItemWheelWide.gif'
 // import ItemWheelAndMenu from '../../assets/Portfolio/Vines/MenuAndItemWheelCombined.gif'
 // import Menu from '../../assets/Portfolio/Vines/MenuExample.gif'
 // import Outlines from '../../assets/Portfolio/Vines/OutlineComparisions.png'
-// import Scanner from '../../assets/Portfolio/Vines/ScannerSweap.gif'
-// import SeekerVines from '../../assets/Portfolio/Vines/SeekerVinesDemo.gif'
-// import SmartVines from '../../assets/Portfolio/Vines/SmartVinesHighlighted.gif'
-// import StaticVines from '../../assets/Portfolio/Vines/StaticVineCombo.gif'
-// import HighlightReel from '../../assets/Portfolio/Vines/VinesHighlights.gif'
-// import VinesSplash from '../../assets/Portfolio/Vines/VinesSplash.jpg'
-// import VinnyWithVines from '../../assets/Portfolio/Vines/VinnyWithRaycastVines.gif'
-// import VineWriggle from '../../assets/Portfolio/Vines/WriggleCloseUp.gif'
+
+//Item examples
+import Scanner from '../../assets/Portfolio/Vines/ScannerSweap.gif'
+import Chirper from '../../assets/Portfolio/Vines/ChirperDeply.gif' 
+import Shield from '../../assets/Portfolio/Vines/ShieldDeploying.gif'
+import Beacon from '../../assets/PonderousLogo.png'      //TODO Figure out why Beacon.gif is borked
+
+//Vine examples
+import CamVines from '../../assets/Portfolio/Vines/CamVines.gif'
+import CubeVines from '../../assets/Portfolio/Vines/CubeVines.gif'
+import SeekerVines from '../../assets/Portfolio/Vines/SeekerVinesDemo.gif'
+import SmartVines from '../../assets/Portfolio/Vines/SmartVinesHighlighted.gif'
+import StaticVines from '../../assets/Portfolio/Vines/StaticVineCombo.gif'
+import VinnyWithVines from '../../assets/Portfolio/Vines/VinnyWithRaycastVines.gif'
+import VineWriggle from '../../assets/Portfolio/Vines/WriggleCloseUp.gif'
+import VinesOnVinny from '../../assets/Portfolio/Vines/VinesGrownOnVinny.png'
 
 
 interface TabPanelProps {
@@ -59,6 +67,97 @@ function a11yProps(index: number) {
 
 
 function Vines() {
+
+  const vineCarouselItems = [
+    {
+      title: 'Static Vines',
+      subtitle: 'The most basic strategy, using Unity\'s cloth. Creates somewhat lackluster vines that hang limply and are mostly suitable for draping across the facility.',
+      to: '/Portfolio/Vines',
+      image: StaticVines,
+      previewImage: StaticVines,
+    },
+    {
+      title: 'Raycasting',
+      subtitle: 'Each vine raycasts in a sweep to find the next point on the surface. This technique is excellent at following any surface, but suffers from performance issues with many vines.',
+      to: '/Portfolio/Vines',
+      image: VinnyWithVines,
+      previewImage: VinnyWithVines,
+    },
+    {
+      title: 'Marching Cubes',
+      subtitle: 'This method front loads the surface finding, using an algorithm inspired by marching cubes to eliminate points from a matrix leaving only the surface of the map. Vines are highly efficient, but tend to be angular.',
+      to: '/Portfolio/Vines',
+      image: CubeVines,
+      previewImage: CubeVines,
+    },
+    {
+      title: 'Crawlers',
+      subtitle: 'Combines the appealing aesthetic of the raycast vines with a more performance friendly generation pattern. Each new node is only generated as needed, and the vines are spawned with a tick offset to spread the load out.',
+      to: '/Portfolio/Vines',
+      image: SmartVines,
+      previewImage: SmartVines,
+    },
+    {
+      title: 'Seeker Vines',
+      subtitle: 'Raycast based vines that spawn near and seek out the player, used to enforce player movement.',
+      to: '/Portfolio/Vines',
+      image: SeekerVines,
+      previewImage: SeekerVines,
+    },
+    {
+      title: 'Growing Vines on Splitjaw',
+      subtitle: 'We couldn\'t get procedurally generated vines to attach themselves to the splitjaw\'s rig at runtime. Instead I generated some vines on his mesh and sent them to our modeler to attach.',
+      to: '/Portfolio/Vines',
+      image: VinesOnVinny,
+      previewImage: VinesOnVinny,
+    },
+    {
+      title: 'Camera Vines',
+      subtitle: 'Growing vines on the camera before it gets disconnected.',
+      to: '/Portfolio/Vines',
+      image: CamVines,
+      previewImage: CamVines,
+    },
+    {
+      title: 'Wriggling',
+      subtitle: 'I added some wriggle to the vine shader, making them feel much more alive.',
+      to: '/Portfolio/Vines',
+      image: VineWriggle,
+      previewImage: VineWriggle,
+    },
+  ];
+
+  const itemCarouselItems = [
+    {
+      title: 'Scanner',
+      subtitle: 'We found that players felt a lack of direction while playing. While the players were given an orientation at the beginning of the game, they still felt lost. So how do you give the player hints about where to go, without trivializing the maze aspect of the game? My solution was to give approximate distance and direction to places of interest, but not reveal what the location was.',
+      to: '/Portfolio/Vines',
+      image: Scanner,
+      previewImage: Scanner,
+    },
+    {
+      title: 'Shield',
+      subtitle: 'To highlight the scariness of the monster we wanted to allow the player a non-fatal encounter with it, but struggled with how to avoid undermining the perceived lethality. I came up with a single use deployable shield as the solution.',
+      to: '/Portfolio/Vines',
+      image: Shield,
+      previewImage: Shield,
+    },
+    {
+      title: 'Beacon',
+      subtitle: 'Building on the success of the scanner, this lets the player create a scanner location. ',
+      to: '/Portfolio/Vines',
+      image: Beacon,
+      previewImage: Beacon,
+    },
+    {
+      title: 'Chirper',
+      subtitle: 'The final task of the game is to get a picture of the monster using the CCTV cameras in fixed locations about the map. However, the players had a very difficult time luring the monster past one without getting killed. This attempts to combat this by giving a low priority investigation target for the monster.',
+      to: '/Portfolio/Vines',
+      image: Chirper,
+      previewImage: Chirper,
+    },
+  ];
+
   const [value, setValue] = React.useState(0);
 
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
@@ -91,10 +190,7 @@ function Vines() {
                         <a href="https://github.com/TPlemur/Vines"><i className="fa-brands fa-github"></i></a>
                         <a href="https://es-jacque.itch.io/vines"><i className="fa-brands fa-itch-io"></i></a>
                     </div>
-
-                    <div className="tab-img active-img" id="overviewimg">
-                        <img src="../Assets/GameImages/VinesImg/VinesHighlits.gif"></img>
-                    </div>
+                    <img src={HighlightReel}></img>
 
                 </ul>
             </CustomTabPanel>
@@ -115,124 +211,20 @@ function Vines() {
                         <a href="https://es-jacque.itch.io/vines"><i className="fa-brands fa-itch-io"></i></a>
                     </div>
                 </ul>
-                <div className="work-list2">
-                    <div className="work">
-                        <img src="../Assets/GameImages/VinesImg/StaticVineCombo.gif"></img>
-                        <div className="layer">
-                            <h3>Static Vines</h3>
-                            <p>The most basic strategy, using Unity's cloth. Creates somewhat lackluster vines that hang limply and are mostly suitable for draping across the facility.</p>
-                        </div>
-                    </div>
-                    <div className="work">
-                        <img src="../Assets/GameImages/VinesImg/VinnyWithRaycastVines.gif"></img>
-                        <div className="layer">
-                            <h3>Raycasting</h3>
-                            <p>Each vine raycasts in a sweep to find the next point on the surface. This technique is excellent at following any surface, but suffers from performance issues with many vines.</p>
-                        </div>
-                    </div>
-                    <div className="work">
-                        <img src="../Assets/GameImages/VinesImg/CubeVines.gif"></img>
-                        <div className="layer">
-                            <h3>Marching Cubes</h3>
-                            <p>This method front loads the surface finding, using an algorithm inspired by marching cubes to eliminate points from a matrix leaving only the surface of the map. Vines are highly efficient, but tend to be angular.</p>
-                        </div>
-                    </div>
-                    <div className="work">
-                        <img src="../Assets/GameImages/VinesImg/SmartVinesHighlighted.gif"></img>
-                        <div className="layer">
-                            <h3>Crawlers</h3>
-                            <p>Combines the appealing aesthetic of the raycast vines with a more performance friendly generation pattern. Each new node is only generated as needed, and the vines are spawned with a tick offset to spread the load out.</p>
-                        </div>
-                    </div>
-                </div>
+                <Carousel items={vineCarouselItems} />
 
-                <div className="process" id="processShowHide">
-                    
-                    <h1 className="sub-title">Assorted Extra Vines</h1>
-                    <div className="work-list">
-                        <div className="work">
-                            <img src="../Assets/GameImages/VinesImg/SeekerVinesDemo.gif"></img>
-                            <div className="layer">
-                                <h3>Seeker Vines</h3>
-                                <p>Raycast based vines that spawn near and seek out the player, used to enforce player movement.</p>
-                            </div>
-                        </div>
-                        <div className="work">
-                            <img src="../Assets/GameImages/VinesImg/VinesGrownOnVinny.png"></img>
-                            <div className="layer">
-                                <h3>Growing Vines on Splitjaw</h3>
-                                <p>We couldn't get procedurally generated vines to attach themselves to the splitjaw's rig at runtime. Instead I generated some vines on his mesh and sent them to our modeler to attach.</p>
-                            </div>
-                        </div>
-                        <div className="work">
-                            <img src="../Assets/GameImages/VinesImg/CamVines.gif"></img>
-                            <div className="layer">
-                                <h3>Camera Vines</h3>
-                                <p>Growing vines on the camera before it gets disconnected.</p>
-                            </div>
-                        </div>
-                        <div className="work">
-                            <img src="../Assets/GameImages/VinesImg/WriggleCloseUp.gif"></img>
-                            <div className="layer">
-                                <h3>Wriggling</h3>
-                                <p>I added some wriggle to the vine shader, making them feel much more alive.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
             </CustomTabPanel>
             <CustomTabPanel value={value} index={2}> {/*items*/}
                 <ul>
                     <li><span>Technical Debt</span><br></br>I inherited the item code from another team member when they moved on from the project. Before I could work on creating new items I first had to learn how the existing code works, 
                         and I cleaned up a few warnings related to instantiation.</li>
-                    <li><span>Scanner</span><br></br>We found that players felt a lack of direction while playing. While the players were given an orientation at the beginning of the game, they still felt lost. So how do you give the player hints about where to go, 
-                        without trivializing the maze aspect of the game? My solution was to give approximate distance and direction to places of interest, but not reveal what the location was.</li>
-                    <li><span>Shield</span><br></br>To highlight the scariness of the monster we wanted to allow the player a non-fatal encounter with it, but struggled with how to avoid undermining the perceived lethality. 
-                        I came up with a single use deployable shield as the solution.</li>
-                    <li><span>Beacon</span><br></br>Building on the success of the scanner, this lets the player create a scanner location. </li>
-                    <li><span>Chirper</span><br></br>The final task of the game is to get a picture of the monster using the CCTV cameras in fixed locations about the map. However, the players had a very difficult time luring the monster past one without getting killed. 
-                        This attempts to combat this by giving a low priority investigation target for the monster.</li>
                     <div className="social-icons">
                         <a href="https://github.com/TPlemur/Vines"><i className="fa-brands fa-github"></i></a>
                         <a href="https://es-jacque.itch.io/vines"><i className="fa-brands fa-itch-io"></i></a>
                     </div>    
                 </ul>
-
-                <div className="tab-img" id="itemsimg">
-                    <div className="work-list2">
-                        <div className="work">
-                            <img src="../Assets/GameImages/VinesImg/ScannerSweap.gif"></img>
-                            <div className="layer">
-                                <h3>Scanner</h3>
-                                <p>Originally a separate item, but reworked as part of the electrical tools</p>
-                            </div>
-                        </div>
-                        <div className="work">
-                            <img src="../Assets/GameImages/VinesImg/ShieldDeploying.gif"></img>
-                            <div className="layer">
-                                <h3>Shield</h3>
-                                <p>I made the deployed wall expand to fill the space, blocking off the corridor without clipping into the walls.</p>
-                            </div>
-                        </div>
-                        <div className="work">
-                            <img src="../Assets/GameImages/VinesImg/Beacon.gif"></img>
-                            <div className="layer">
-                                <h3>Beacon</h3>
-                                <p>Beep... Beep... Beep... </p>
-                            </div>
-                        </div>
-                        <div className="work">
-                            <img src="../Assets/GameImages/VinesImg/ChirperDeply.gif"></img>
-                            <div className="layer">
-                                <h3>Chirper</h3>
-                                <p>Makes noise!</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
+                <Carousel items={itemCarouselItems} />
             </CustomTabPanel>
             
             <CustomTabPanel value={value} index={3}> {/* UI */}
