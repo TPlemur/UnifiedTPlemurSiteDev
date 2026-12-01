@@ -1,0 +1,1 @@
+// Make this page detect user os and redirect to the appropriate download page for Quasar Escape

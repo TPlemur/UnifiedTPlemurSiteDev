@@ -1,8 +1,9 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Carousel.css';
+import CarouselStacked, { type CarouselStackedProps } from './CarouselStacked';
 
-interface CarouselItem {
+export interface CarouselItem {
   title: string;
   subtitle: string;
   to: string;
@@ -10,9 +11,13 @@ interface CarouselItem {
   previewImage?: string;
 }
 
-interface CarouselProps {
-  items: CarouselItem[];
-}
+/**
+ * 'default' – 3D side-scrolling carousel with click-through on the center card (items need `to`).
+ * 'stacked' – clipboard-style vertical stack, one-direction rotation, no click-through.
+ */
+type CarouselProps =
+  | { variant?: 'default'; items: CarouselItem[] }
+  | ({ variant: 'stacked' } & CarouselStackedProps);
 
 interface CarouselCardView {
   id: string;
@@ -20,7 +25,18 @@ interface CarouselCardView {
   position: 'left' | 'center' | 'right' | 'hidden';
 }
 
-function Carousel({ items }: CarouselProps) {
+function Carousel(props: CarouselProps) {
+  if (props.variant === 'stacked') {
+    return (
+      <CarouselStacked items={props.items} boardImage={props.boardImage} clipImage={props.clipImage}>
+        {props.children}
+      </CarouselStacked>
+    );
+  }
+  return <DefaultCarousel items={props.items} />;
+}
+
+function DefaultCarousel({ items }: { items: CarouselItem[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [isNext, setIsNext] = useState(false);

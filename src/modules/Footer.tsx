@@ -1,6 +1,7 @@
 import lemurLogo from '../assets/PonderousLogo.png'
 import './Footer.css'
 import { Link } from 'react-router-dom';
+import ThemeToggle from '../components/ThemeToggle.tsx'
 
 function Footer() {
   const handleCopyEmail = async () => {
@@ -41,6 +42,7 @@ function Footer() {
               </Link>
             </li>
           </ul>
+          <ThemeToggle />
         </div>
         <div id="social">
           <svg className="icon" role="presentation" aria-hidden="true">

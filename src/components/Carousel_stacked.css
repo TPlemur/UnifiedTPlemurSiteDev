@@ -1,0 +1,297 @@
+/* Stacked / clipboard variant of the carousel. All selectors are scoped under
+   .stacked-carousel so this file can coexist with Carousel.css. */
+
+.stacked-carousel {
+  --stacked-exit-duration: 800ms; /* keep in sync with EXIT_MS in CarouselStacked.tsx */
+  --stacked-shift-duration: 450ms;
+  --stacked-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* ---- Tweak these to fit your own board.png / clip.png ---- */
+  --board-max-width: 760px;
+  --board-max-height: 92svh;   /* keeps the whole board on screen */
+  --board-pad-top: 15%;        /* room for the clip and peeking cards (% of board width) */
+  --board-pad-side: 6%;
+  --board-pad-bottom: 7%;
+  --clip-width: 43%;           /* clip image width, % of board width */
+  --clip-offset-y: -22%;       /* nudges the clip up/down, % of the clip image's own height */
+
+  --paper: #fbf8f1;
+  --paper-edge: #e7e0d2;
+  --ink: #2b2631;
+  --ink-soft: #544c5c;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 2.5rem 0 2rem;
+}
+
+/* ---------- Clipboard (locked to 9:13) ---------- */
+
+.stacked-carousel__board {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  aspect-ratio: 9 / 13;
+  width: min(100%, var(--board-max-width), calc(var(--board-max-height) * 9 / 13));
+  padding: var(--board-pad-top) var(--board-pad-side) var(--board-pad-bottom);
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.3));
+  outline: none;
+}
+
+.stacked-carousel__board:focus-visible {
+  outline: 3px solid var(--accent, #aa3bff);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.stacked-carousel__clip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 10;
+  width: var(--clip-width);
+  height: auto;
+  transform: translate(-50%, var(--clip-offset-y));
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- Card stack ---------- */
+
+.stacked-carousel__stack {
+  display: grid;
+  min-height: 0;
+}
+
+.stacked-carousel__card {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0.8rem 0.8rem 1rem;
+  /* border-radius: 6px; */
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--paper-edge),
+    0 10px 22px rgba(0, 0, 0, 0.22);
+  color: var(--ink);
+  text-align: left;
+  transform-origin: top center;
+  transition:
+    transform var(--stacked-shift-duration) var(--stacked-easing),
+    opacity var(--stacked-shift-duration) var(--stacked-easing),
+    filter var(--stacked-shift-duration) var(--stacked-easing);
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.stacked-carousel__card--front {
+  z-index: 3;
+  transform: none;
+  cursor: grab;
+}
+
+.stacked-carousel__card--dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.stacked-carousel__card--middle {
+  z-index: 2;
+  transform: translateY(-20px) scale(0.95);
+  filter: brightness(0.96);
+}
+
+.stacked-carousel__card--back {
+  z-index: 1;
+  transform: translateY(-38px) scale(0.9);
+  filter: brightness(0.92);
+}
+
+/* Waiting directly under the back card (covered by it); snaps here without animating */
+.stacked-carousel__card--hidden {
+  z-index: 0;
+  transform: translateY(-38px) scale(0.9);
+  opacity: 0;
+  filter: brightness(0.9);
+  transition: none;
+  pointer-events: none;
+}
+
+/* Top card pulled off the bottom, then tucked back up under the stack */
+.stacked-carousel__card--exiting {
+  z-index: 0;
+  transform: translateY(-38px) scale(0.9);
+  filter: brightness(0.92);
+  pointer-events: none;
+  transition: none;
+  animation: stacked-card-tuck var(--stacked-exit-duration) forwards;
+}
+
+@keyframes stacked-card-tuck {
+  0% {
+    z-index: 4;
+    transform: translate(var(--start-x, 0px), var(--start-y, 0px)) rotate(var(--start-rot, 0deg));
+    filter: brightness(1);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  /* clear of the stack, still in front */
+  42% {
+    z-index: 4;
+    transform: translate(var(--exit-x, 0px), 104%) rotate(var(--exit-rot, -3deg)) scale(0.96);
+    filter: brightness(1);
+    animation-timing-function: step-end;
+  }
+  /* drop behind everything */
+  43% {
+    z-index: 0;
+    transform: translate(var(--exit-x, 0px), 104%) rotate(var(--exit-rot, -3deg)) scale(0.96);
+    filter: brightness(0.95);
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  /* slide up to sit under the back card */
+  100% {
+    z-index: 0;
+    transform: translateY(-38px) scale(0.9);
+    filter: brightness(0.92);
+  }
+}
+
+.stacked-carousel__title {
+  flex: none;
+  touch-action: none; /* so dragging on the title also pulls the card */
+}
+
+.stacked-carousel__title h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.stacked-carousel__media {
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ddd6c8;
+  touch-action: none; /* pull-down gesture on touch screens */
+}
+
+.stacked-carousel__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Text area scrolls if a description is longer than the paper */
+.stacked-carousel__content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+}
+
+.stacked-carousel__content h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.stacked-carousel__content p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Footer ---------- */
+
+.stacked-carousel__footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stacked-carousel__count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.stacked-carousel__next {
+  border: 1px solid var(--accent-border, rgba(170, 59, 255, 0.5));
+  border-radius: 999px;
+  background: var(--accent-bg, rgba(170, 59, 255, 0.1));
+  color: var(--text-h, inherit);
+  padding: 0.35rem 1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.stacked-carousel__next:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.stacked-carousel__hint {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.stacked-carousel .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Side-by-side layout (text + clipboard) ---------- */
+
+.stacked-carousel-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .stacked-carousel-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* 1/3 text, 2/3 clipboard */
+  }
+
+  /* Let the board fill its column (still capped by --board-max-height) */
+  .stacked-carousel-layout .stacked-carousel {
+    --board-max-width: 100%;
+  }
+
+  .stacked-carousel-layout .stacked-carousel {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stacked-carousel {
+    --stacked-shift-duration: 1ms;
+  }
+  .stacked-carousel__card--exiting {
+    animation-duration: 1ms;
+  }
+}

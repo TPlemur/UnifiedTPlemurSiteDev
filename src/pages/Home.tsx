@@ -1,6 +1,8 @@
 import CardComponent from '../components/cardComponent.tsx';
 import '../components/cardComponent.css';
 import lemurLogo from '../assets/PonderousLogo.png';
+import PCLemur from '../assets/mainPage/PCLemur.png';
+import ChefLemur from '../assets/mainPage/ChefLemur.png';
 
 function Home() {
 
@@ -19,13 +21,13 @@ function Home() {
         title="Hackerman"
         subtitle="Hacking code"
         to="/Portfolio"
-        image={lemurLogo}
+        image={PCLemur}
       />
       <CardComponent
         title="Chocolatier"
         subtitle="Buy some chocolate"
         to="/Chocolate"
-        image={lemurLogo}
+        image={ChefLemur}
       />
       <CardComponent
         title="Engineer"

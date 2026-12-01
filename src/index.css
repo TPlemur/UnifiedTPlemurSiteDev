@@ -1,55 +1,89 @@
+/* =========================================================================
+   BASE (non-color settings, shared by both themes)
+   ========================================================================= */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s, color 0.2s;
 
   @media (max-width: 1024px) {
     font-size: 16px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #d1d3de;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* =========================================================================
+   THEME SELECTION
+   The active theme is set by the `data-theme` attribute on <html>.
+   - On load, a script in index.html sets it from the saved override
+     (localStorage "theme") or, if none, from the system preference.
+   - The switch in the footer (ThemeToggle) changes it at runtime.
+   Light is also the fallback if JavaScript never runs.
+  darkest #38220f
+  next #634832
+  next #967259
+  next #dbc1ac
+  lightest #ece0d1
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+
+   ========================================================================= */
+
+/* =========================================================================
+   LIGHT MODE COLOR SCHEME
+   ========================================================================= */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --text: #38220f;
+  --text-h: #634832;
+  --bg: #ece0d1;
+  --border: #ece0d1;
+  --code-bg: #dbc1ac;
+  --accent: #967259;
+  --accent-bg: #ece0d1;
+  --accent-border: #634832;
+  --social-bg: #dbc1ac;
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 }
 
+/* =========================================================================
+   DARK MODE COLOR SCHEME
+   ========================================================================= */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --text: #ece0d1;
+  --text-h: #dbc1ac;
+  --bg: #38220f;
+  --border: #38220f;
+  --code-bg: #634832;
+  --accent: #967259;
+  --accent-bg: #38220f;
+  --accent-border: #dbc1ac;
+  --social-bg: #634832;
+  --shadow:
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+}
+
+/* Dark-mode-only element tweaks */
+:root[data-theme='dark'] #social .button-icon {
+  filter: invert(1) brightness(2);
+}
+
+/* =========================================================================
+   LAYOUT & TYPOGRAPHY
+   ========================================================================= */
 #root {
   width: 1126px;
   max-width: 100%;
