@@ -34,6 +34,7 @@ import Table from './pages/Engineer/Table.tsx'
 import Kallax from './pages/Engineer/Kallax.tsx'
 import About from './pages/About.tsx'
 import NotFound from './pages/NotFound.tsx'
+import QuasarEscapeRedirect from './pages/QuasarEscapeRedirect.tsx'
 
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 
@@ -83,6 +84,7 @@ function App() {
           <Route path="/Engineer/Kallax" element={<Kallax/>}/>
           <Route path="/Portfolio/ServerAdmin" element={<ServerAdmin/>}/>
           <Route path="/About" element={<About/>}/>
+          <Route path="/QuasarEscape" element={<QuasarEscapeRedirect/>}/>
           {/* Catch-all: only reached when no route above matches */}
           <Route path="*" element={<NotFound/>}/>
           <Route path="/cueUtil" element={<CueUtil/>}/>

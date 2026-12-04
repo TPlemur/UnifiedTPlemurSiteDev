@@ -16,6 +16,7 @@ function QuasarEscape() {
         <ProjectLinks links={[
           { kind: 'github', href: 'https://github.com/TPlemur/Quasar-Escape' },
           { kind: 'itch', href: 'https://dan-create.itch.io/quasar-escape' },
+          { kind: 'download', href: '/QuasarEscape', label: 'Download the App' },
         ]} />
       </TextWithMedia>
     </>
