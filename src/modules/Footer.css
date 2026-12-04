@@ -43,8 +43,12 @@
     height: 18px;
   }
 
-  a {
+  a,
+  button {
     color: var(--text-h);
+    font: inherit;
+    border: none;
+    cursor: pointer;
     font-size: 16px;
     border-radius: 6px;
     background: var(--social-bg);
@@ -73,10 +77,26 @@
       flex: 1 1 calc(50% - 8px);
     }
 
-    a {
+    a,
+    button {
       width: 100%;
       justify-content: center;
       box-sizing: border-box;
+    }
+  }
+}
+
+/* Gmail + Copy, stacked in one column */
+#footer .footer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  @media (max-width: 1024px) {
+    flex: 1 1 calc(50% - 8px);
+
+    li {
+      flex: none; /* don't inherit the 50% row sizing inside the column */
     }
   }
 }

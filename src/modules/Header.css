@@ -41,8 +41,12 @@
     height: 18px;
   }
 
-  a {
+  a,
+  button {
     color: var(--text-h);
+    font: inherit;
+    border: none;
+    cursor: pointer;
     font-size: 16px;
     border-radius: 6px;
     background: var(--social-bg);
@@ -71,7 +75,8 @@
       flex: 1 1 calc(50% - 8px);
     }
 
-    a {
+    a,
+    button {
       width: 100%;
       justify-content: center;
       box-sizing: border-box;

@@ -1,0 +1,229 @@
+/* Styles for the shared project-page components (ProjectPage.tsx). */
+
+.project-header p {
+  max-width: 46rem;
+  margin: 0 auto 1rem;
+}
+
+/* ---------- Text + media layout (same proportions as the stacked carousel layout) ---------- */
+
+.project-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .project-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* 1/3 text, 2/3 media */
+  }
+
+  .project-layout__media {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.project-layout__media {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2.5rem 0 2rem;
+}
+
+.project-layout__media > img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Embedded iframes ---------- */
+
+.project-embed {
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--code-bg);
+}
+
+.project-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- External links ---------- */
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--social-bg);
+  color: var(--text-h);
+  text-decoration: none;
+  font-size: 16px;
+  transition: box-shadow 0.3s;
+}
+
+.project-links a:hover {
+  box-shadow: var(--shadow);
+}
+
+.project-links__icon {
+  width: 18px;
+  height: 18px;
+}
+
+:root[data-theme='dark'] .project-links__icon {
+  filter: invert(1) brightness(2);
+}
+
+/* ---------- Plain link list (Portfolio / Engineer index pages) ---------- */
+
+.project-index {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0;
+  margin: 1rem auto 2rem;
+  max-width: 46rem;
+  list-style: none;
+}
+
+.project-index a {
+  color: var(--text-h);
+}
+
+/* ---------- Long-form text (rules, write-ups) ---------- */
+
+.project-prose {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.project-prose p {
+  margin: 0 0 1rem;
+}
+
+.project-prose h2 {
+  margin-top: 1.5rem;
+}
+
+/* ---------- About page ---------- */
+
+.about-headshot {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-top: 2.5rem;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+
+.project-prose > h2:first-child {
+  margin-top: 0;
+}
+
+/* Left-align link buttons that sit with left-aligned text */
+.project-prose .project-links,
+.project-layout__text .project-links,
+.stacked-carousel-layout__text .project-links {
+  justify-content: flex-start;
+}
+
+.project-layout__text,
+.stacked-carousel-layout__text {
+  text-align: left;
+}
+
+/* Images placed inside a text block (e.g. the Vines highlight reel) */
+.project-prose img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* ---------- 404 page ---------- */
+
+.not-found {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 1.5rem 2.5rem;
+  padding: 2rem 1.5rem 3rem;
+}
+
+@media (min-width: 900px) {
+  .not-found {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* text | image */
+  }
+}
+
+.not-found__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.not-found__text h1 {
+  font-size: 120px;
+  line-height: 1;
+  margin: 0 0 1rem;
+
+  @media (max-width: 1024px) {
+    font-size: 80px;
+  }
+}
+
+.not-found__text code {
+  word-break: break-all;
+}
+
+.not-found__image {
+  width: 100%;
+  max-width: 412px; /* 4x the 103px source */
+  height: auto;
+  image-rendering: pixelated; /* keep the pixel art crisp when scaled */
+  border-radius: 12px;
+}
+
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.not-found__links a {
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--social-bg);
+  color: var(--text-h);
+  text-decoration: none;
+  font-size: 16px;
+  transition: box-shadow 0.3s;
+}
+
+.not-found__links a:hover {
+  box-shadow: var(--shadow);
+}

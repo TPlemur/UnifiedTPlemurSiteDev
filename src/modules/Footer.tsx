@@ -1,12 +1,21 @@
 import lemurLogo from '../assets/PonderousLogo.png'
 import './Footer.css'
 import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
 import ThemeToggle from '../components/ThemeToggle.tsx'
 
 function Footer() {
+  const [copied, setCopied] = useState(false);
+  const copiedTimeout = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(copiedTimeout.current), []);
+
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText('tplemur@gmail.com');
+      setCopied(true);
+      window.clearTimeout(copiedTimeout.current);
+      copiedTimeout.current = window.setTimeout(() => setCopied(false), 1500);
     } catch {
       // Ignore clipboard errors
     }
@@ -18,11 +27,17 @@ function Footer() {
       <section id="footer">
         <div id="docs">
           <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
+            <use href="/sprite.svg#documentation-icon"></use>
           </svg>
           <h2>Static Links</h2>
           <p>Your questions, answered</p>
           <ul>
+            <li>
+              <Link to="/About">
+                <img className="button-icon" src={lemurLogo} alt="" />
+                About Me
+              </Link>
+            </li>
             <li>
               <a href="https://vite.dev/" target="_blank">
                 <img className="logo" src={lemurLogo} alt="" />
@@ -30,10 +45,11 @@ function Footer() {
               </a>
             </li>
             <li>
-              <Link to="/">
+              {/* Static page served from public/QEprivacyPolicy/, so a plain link rather than a router Link */}
+              <a href="/QEprivacyPolicy/index.html">
                 <img className="button-icon" src={lemurLogo} alt="" />
-                QE privacy policy? TODO
-              </Link>
+                QE Privacy Policy
+              </a>
             </li>
             <li>
               <Link to="/cueUtil">
@@ -46,7 +62,7 @@ function Footer() {
         </div>
         <div id="social">
           <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
+            <use href="/sprite.svg#social-icon"></use>
           </svg>
           <h2>Connect with me</h2>
           <p>Socials & Emails</p>
@@ -87,7 +103,7 @@ function Footer() {
                 LinkedIn
               </a>
             </li>
-            <div>
+            <div className="footer-stack">
               <li>
                 <a href="https://mail.google.com/mail/?view=cm&to=tplemur@gmail.com&su=Hi" target="_blank">
                   <svg
@@ -101,7 +117,7 @@ function Footer() {
                 </a>
               </li>
               <li>
-                <button type="button" onClick={handleCopyEmail} style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', cursor: 'pointer' }}>
+                <button type="button" onClick={handleCopyEmail}>
                   <svg
                     className="button-icon"
                     role="presentation"
@@ -109,7 +125,7 @@ function Footer() {
                   >
                     <use href="/sprite.svg#copy"></use>
                   </svg>
-                  Copy
+                  <span aria-live="polite">{copied ? 'Copied!' : 'Copy Email'}</span>
                 </button>
               </li>
             </div>
