@@ -3,7 +3,7 @@ import Carousel from '../../components/Carousel';
 import HiddenPad from '../../assets/Engineer/puzzlepics/hPadOpen.jpg';
 import FrcClimb from '../../assets/Engineer/Robotics/frcClimb.jpg';
 import OpenTable from '../../assets/Engineer/Table/openTable.jpg';
-import KallaxPhoto from '../../assets/Engineer/Kallax/PXL_20260801_011725623.jpg';
+import KallaxPhoto from '../../assets/Engineer/Kallax/ClosedBox.jpg';
 import '../../components/ProjectPage.css';
 
 function Engineer() {
