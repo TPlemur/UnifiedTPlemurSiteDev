@@ -1,4 +1,5 @@
 import lemurLogo from '../assets/PonderousLogo.png'
+import resumePdf from '../assets/Thomas Price Resume.pdf?url'
 import './Footer.css'
 import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
@@ -39,9 +40,9 @@ function Footer() {
               </Link>
             </li>
             <li>
-              <a href="https://vite.dev/" target="_blank">
+              <a href={resumePdf} download="Thomas Price Resume.pdf">
                 <img className="logo" src={lemurLogo} alt="" />
-                Resume (TODO)
+                Resume
               </a>
             </li>
             <li>
