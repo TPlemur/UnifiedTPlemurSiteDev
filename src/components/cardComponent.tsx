@@ -6,11 +6,13 @@ interface CardProps {
   subtitle: string;
   to: string;
   image?: string;
+  /** Scale the image with hard pixel edges (for pixel art) instead of smoothing it. */
+  pixelated?: boolean;
 }
 
 const defaultCardColor = 'hsl(0, 0%, 9%)';
 
-function CardComponent({ title, subtitle, to, image }: CardProps) {
+function CardComponent({ title, subtitle, to, image, pixelated = false }: CardProps) {
   const [hover, setHover] = useState(false);
   const [mouseX, setMouseX] = useState(0);
   const [mouseY, setMouseY] = useState(0);
@@ -92,6 +94,7 @@ function CardComponent({ title, subtitle, to, image }: CardProps) {
       : undefined,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
+    imageRendering: pixelated ? 'pixelated' : undefined,
     textDecoration: 'none',
     color: 'inherit',
   } as CSSProperties;

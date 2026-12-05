@@ -223,12 +223,19 @@
 .stacked-carousel__footer {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 25px;
 }
 
-.stacked-carousel__count {
+/* "Page n/N" in the bottom-right corner of each card */
+.stacked-carousel__page {
+  flex: none;
+  align-self: flex-end;
+  margin-top: -0.25rem;
+  margin-bottom: -0.55rem; /* sit lower, into the card's bottom padding */
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
-  font-size: 0.9rem;
+  color: var(--ink-soft);
 }
 
 .stacked-carousel__next {

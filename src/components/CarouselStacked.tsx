@@ -186,6 +186,9 @@ function CarouselStacked({
                 <div className="stacked-carousel__content">
                   <p>{item.subtitle}</p>
                 </div>
+                <div className="stacked-carousel__page" aria-hidden="true">
+                  Page {index + 1}/{count}
+                </div>
               </div>
             );
           })}
@@ -193,9 +196,9 @@ function CarouselStacked({
       </div>
 
       <div className="stacked-carousel__footer">
-        <span className="stacked-carousel__count" aria-live="polite">
-          <span className="visually-hidden">{current.title}, </span>
-          {activeIndex + 1} / {count}
+        {/* Page number is shown on each card; this just announces changes to screen readers */}
+        <span className="visually-hidden" aria-live="polite">
+          {current.title}, page {activeIndex + 1} of {count}
         </span>
         {canRotate && (
           <button type="button" className="stacked-carousel__next" onClick={() => advance()} disabled={isExiting}>
