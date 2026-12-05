@@ -5,7 +5,6 @@ import Box1OpenFull from '../../assets/Engineer/Kallax/Box1OpenFull.jpg';
 import BareShelfFull from '../../assets/Engineer/Kallax/BareShelfFull.jpg';
 import ClosedBox from '../../assets/Engineer/Kallax/ClosedBox.jpg';
 import OpenBoxEmpty from '../../assets/Engineer/Kallax/OpenBoxEmpty.jpg';
-import BareShelfFull2 from '../../assets/Engineer/Kallax/bareShelfFull2.jpg';
 import BareShelf from '../../assets/Engineer/Kallax/BareShelf.jpg';
 import Box2OpenInShelf from '../../assets/Engineer/Kallax/Box2OpenInShelf.jpg';
 import Box2OpenFull from '../../assets/Engineer/Kallax/Box2OpenFull.jpg';
