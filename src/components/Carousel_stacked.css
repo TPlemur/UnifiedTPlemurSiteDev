@@ -9,9 +9,11 @@
   /* ---- Tweak these to fit your own board.png / clip.png ---- */
   --board-max-width: 760px;
   --board-max-height: 92svh;   /* keeps the whole board on screen */
-  --board-pad-top: 15%;        /* room for the clip and peeking cards (% of board width) */
-  --board-pad-side: 6%;
-  --board-pad-bottom: 7%;
+  /* Page inset, as fractions of the board's width (0.15 = 15%). The page keeps the
+     same size and shape relative to the board at every screen size. */
+  --board-pad-top: 0.15;       /* room for the clip and peeking cards */
+  --board-pad-side: 0.06;
+  --board-pad-bottom: 0.07;
   --clip-width: 43%;           /* clip image width, % of board width */
   --clip-offset-y: -22%;       /* nudges the clip up/down, % of the clip image's own height */
 
@@ -34,9 +36,18 @@
   position: relative;
   box-sizing: border-box;
   display: grid;
+  /* One cell that exactly fills the padded area, whatever the cards contain */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   aspect-ratio: 9 / 13;
-  width: min(100%, var(--board-max-width), calc(var(--board-max-height) * 9 / 13));
-  padding: var(--board-pad-top) var(--board-pad-side) var(--board-pad-bottom);
+  min-height: 0; /* without this, long text can stretch the board past 9:13 */
+  /* Board width, reused for the padding so the page is always the same fraction of
+     the board (plain % padding would be relative to the column, not the board). */
+  --board-w: min(100%, var(--board-max-width), calc(var(--board-max-height) * 9 / 13));
+  width: var(--board-w);
+  padding:
+    calc(var(--board-w) * var(--board-pad-top))
+    calc(var(--board-w) * var(--board-pad-side))
+    calc(var(--board-w) * var(--board-pad-bottom));
   background-color: transparent;
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -66,7 +77,9 @@
 
 .stacked-carousel__stack {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   min-height: 0;
+  min-width: 0;
 }
 
 .stacked-carousel__card {
@@ -75,6 +88,8 @@
   flex-direction: column;
   gap: 0.75rem;
   min-height: 0;
+  min-width: 0;
+  overflow: hidden; /* the page never grows; its text scrolls instead */
   box-sizing: border-box;
   padding: 0.8rem 0.8rem 1rem;
   /* border-radius: 6px; */
@@ -107,20 +122,20 @@
 
 .stacked-carousel__card--middle {
   z-index: 2;
-  transform: translateY(-20px) scale(0.95);
+  transform: translateY(-2.75%) scale(0.95);
   filter: brightness(0.96);
 }
 
 .stacked-carousel__card--back {
   z-index: 1;
-  transform: translateY(-38px) scale(0.9);
+  transform: translateY(-5.25%) scale(0.9);
   filter: brightness(0.92);
 }
 
 /* Waiting directly under the back card (covered by it); snaps here without animating */
 .stacked-carousel__card--hidden {
   z-index: 0;
-  transform: translateY(-38px) scale(0.9);
+  transform: translateY(-5.25%) scale(0.9);
   opacity: 0;
   filter: brightness(0.9);
   transition: none;
@@ -130,7 +145,7 @@
 /* Top card pulled off the bottom, then tucked back up under the stack */
 .stacked-carousel__card--exiting {
   z-index: 0;
-  transform: translateY(-38px) scale(0.9);
+  transform: translateY(-5.25%) scale(0.9);
   filter: brightness(0.92);
   pointer-events: none;
   transition: none;
@@ -161,7 +176,7 @@
   /* slide up to sit under the back card */
   100% {
     z-index: 0;
-    transform: translateY(-38px) scale(0.9);
+    transform: translateY(-5.25%) scale(0.9);
     filter: brightness(0.92);
   }
 }
@@ -178,21 +193,43 @@
 }
 
 .stacked-carousel__media {
-  flex-shrink: 0;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 4px;
   background: #ddd6c8;
   touch-action: none; /* pull-down gesture on touch screens */
+  /* On very small boards the image gives up height before the page grows */
+  flex: 0 1 auto;
+  min-height: 0;
 }
 
-.stacked-carousel__media img {
+.stacked-carousel__media img,
+.stacked-carousel__media video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  pointer-events: none;
+  pointer-events: none; /* drags/taps go to the page, not the image or video */
+  -webkit-user-drag: none;
+}
+
+/* Custom media (videos, galleries, ...) fills the same 16:9 frame */
+.stacked-carousel__media--custom > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* <CarouselGallery>: several images side by side */
+.stacked-carousel__gallery {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 4px;
+}
+
+.stacked-carousel__gallery img {
+  min-width: 0;
+  min-height: 0;
 }
 
 /* Text area scrolls if a description is longer than the paper */
@@ -211,11 +248,50 @@
   color: var(--ink);
 }
 
-.stacked-carousel__content p {
-  margin: 0;
+.stacked-carousel__content {
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--ink-soft);
+}
+
+/* Formatted `body` text: paragraphs, lists, headings, bold... */
+.stacked-carousel__content p,
+.stacked-carousel__content ul,
+.stacked-carousel__content ol {
+  margin: 0;
+}
+
+.stacked-carousel__content > * + * {
+  margin-top: 0.6em;
+}
+
+.stacked-carousel__content ul,
+.stacked-carousel__content ol {
+  padding-left: 1.25em;
+}
+
+.stacked-carousel__content li + li {
+  margin-top: 0.2em;
+}
+
+.stacked-carousel__content strong,
+.stacked-carousel__content b,
+.stacked-carousel__content h4 {
+  color: var(--ink);
+}
+
+.stacked-carousel__content h4 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.stacked-carousel__content code {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--ink);
 }
 
 /* ---------- Footer ---------- */

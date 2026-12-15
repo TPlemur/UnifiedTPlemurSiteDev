@@ -3,6 +3,7 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
 import Carousel from '../../components/Carousel';
+import { useRememberedSelection } from '../../components/useRememberedSelection';
 import { ProjectLinks } from '../../components/ProjectPage';
 
 const vinesLinks = [
@@ -74,6 +75,9 @@ function a11yProps(index: number) {
 // make whole page like a set of manila envelopes containing the different sections
 // re-write the text as in the style of an scp report
 
+
+// Tab order here must match the CustomTabPanel indexes below.
+const VINES_TABS = ['Overview', 'Procedural Vines', 'Items', 'UI Work'];
 
 function Vines() {
 
@@ -178,7 +182,8 @@ function Vines() {
     },
   ];
 
-  const [value, setValue] = React.useState(0);
+  // Remembers the open tab across navigation (see useRememberedSelection).
+  const [value, setValue] = useRememberedSelection('tab', VINES_TABS);
 
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -195,10 +200,9 @@ function Vines() {
                 indicatorColor='secondary'
                 aria-label="VinesTabs" 
             >
-                <Tab label="Overview" {...a11yProps(0)} />
-                <Tab label="Procedural Vines" {...a11yProps(1)} />
-                <Tab label="Items" {...a11yProps(2)} />
-                <Tab label="UI Work" {...a11yProps(3)} />
+                {VINES_TABS.map((label, index) => (
+                    <Tab key={label} label={label} {...a11yProps(index)} />
+                ))}
             </Tabs>
         </Box>
             <CustomTabPanel value={value} index={0}> {/*overview*/}

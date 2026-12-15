@@ -7,17 +7,46 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
-import defaultBoardImage from '../assets/clipboard/board.png';
-import defaultClipImage from '../assets/clipboard/clip.png';
+import defaultBoardImage from '../assets/clipboard/board.webp';
+import defaultClipImage from '../assets/clipboard/clip.webp';
 import './Carousel_stacked.css';
+import { useCarouselMemory } from './useCarouselMemory';
 
-/** A card on the clipboard. No link: the stacked carousel has no click-through. */
+/**
+ * A page on the clipboard. No link: the stacked carousel has no click-through.
+ *
+ * Text: give `subtitle` (plain text) or `body` (formatted JSX: paragraphs, lists, bold...).
+ * Media: give `image` (one picture/GIF) or `media` (any JSX: a <video>, a <CarouselGallery>...),
+ * shown in the same 16:9 frame. Leave both out for a text-only page.
+ */
 export interface StackedCarouselItem {
+  /** Required: shown at the top of the page, and used to remember the current page. */
   title: string;
-  subtitle: string;
-  image: string;
-  /** Optional lighter image shown while the card is behind the top card. */
+  /** Plain-text description. Ignored if `body` is given. */
+  subtitle?: string;
+  /** Formatted description, used instead of `subtitle`. */
+  body?: ReactNode;
+  /** A single image or GIF. Ignored if `media` is given. */
+  image?: string;
+  /** Optional lighter image shown while the page is behind the top page (with `image` only). */
   previewImage?: string;
+  /**
+   * Custom media, used instead of `image`. Videos only play while their page is on top:
+   * use <video src={...} autoPlay muted loop playsInline /> (no `controls`).
+   */
+  media?: ReactNode;
+}
+
+/** Several images side by side in a page's media frame (4 images make a 2x2 grid). */
+export function CarouselGallery({ images }: { images: string[] }) {
+  const columns = images.length === 4 ? 2 : images.length;
+  return (
+    <div className="stacked-carousel__gallery" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+      {images.map((src, index) => (
+        <img key={index} src={src} alt="" draggable={false} />
+      ))}
+    </div>
+  );
 }
 
 export interface CarouselStackedProps {
@@ -28,6 +57,8 @@ export interface CarouselStackedProps {
   clipImage?: string;
   /** Optional text shown beside the clipboard when the screen is wide enough (above it otherwise). */
   children?: ReactNode;
+  /** Optional key for remembering the current card; see useCarouselMemory. */
+  storageKey?: string;
 }
 
 type Slot = 'front' | 'middle' | 'back' | 'hidden' | 'exiting';
@@ -51,8 +82,12 @@ function CarouselStacked({
   boardImage = defaultBoardImage,
   clipImage = defaultClipImage,
   children,
+  storageKey,
 }: CarouselStackedProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useCarouselMemory(
+    items.map((item) => item.title),
+    storageKey,
+  );
   const [isExiting, setIsExiting] = useState(false);
   const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
   /** Where the top card was released, so the tuck animation starts from there. */
@@ -63,6 +98,18 @@ function CarouselStacked({
   const timeoutRef = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timeoutRef.current), []);
+
+  // Only videos on the top page play; the rest are paused while they wait in the stack.
+  const stackRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    stackRef.current?.querySelectorAll<HTMLElement>('.stacked-carousel__card').forEach((card) => {
+      const onTop = card.classList.contains('stacked-carousel__card--front');
+      card.querySelectorAll('video').forEach((video) => {
+        if (!onTop) video.pause();
+        else if (video.autoplay) video.play().catch(() => {}); // blocked autoplay: just stay paused
+      });
+    });
+  });
 
   const count = items.length;
   const canRotate = count > 1;
@@ -143,7 +190,7 @@ function CarouselStacked({
       >
         <img className="stacked-carousel__clip" src={clipImage} alt="" aria-hidden="true" draggable={false} />
 
-        <div className="stacked-carousel__stack">
+        <div className="stacked-carousel__stack" ref={stackRef}>
           {cards.map(({ index, slot }) => {
             const item = items[index];
             const isFront = slot === 'front';
@@ -176,15 +223,25 @@ function CarouselStacked({
                 <div className="stacked-carousel__title">
                   <h3>{item.title}</h3>
                 </div>
-                <div className="stacked-carousel__media">
-                  <img
-                    src={isFront || slot === 'exiting' ? item.image : item.previewImage ?? item.image}
-                    alt=""
-                    draggable={false}
-                  />
-                </div>
+                {item.media !== undefined ? (
+                  <div className="stacked-carousel__media stacked-carousel__media--custom">{item.media}</div>
+                ) : (
+                  item.image && (
+                    <div className="stacked-carousel__media">
+                      <img
+                        src={isFront || slot === 'exiting' ? item.image : item.previewImage ?? item.image}
+                        alt=""
+                        draggable={false}
+                      />
+                    </div>
+                  )
+                )}
                 <div className="stacked-carousel__content">
-                  <p>{item.subtitle}</p>
+                  {item.body !== undefined
+                    ? typeof item.body === 'string'
+                      ? <p>{item.body}</p>
+                      : item.body
+                    : item.subtitle && <p>{item.subtitle}</p>}
                 </div>
                 <div className="stacked-carousel__page" aria-hidden="true">
                   Page {index + 1}/{count}

@@ -52,12 +52,12 @@ function Footer() {
                 QE Privacy Policy
               </a>
             </li>
-            <li>
+            {/* <li>
               <Link to="/cueUtil">
                 <img className="button-icon" src={lemurLogo} alt="" />
                 .cue Utility
               </Link>
-            </li>
+            </li> */}
           </ul>
           <ThemeToggle />
         </div>

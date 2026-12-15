@@ -1,4 +1,5 @@
 import { useMemo, useState, type CSSProperties } from 'react';
+import { useCarouselMemory } from './useCarouselMemory';
 import { useNavigate } from 'react-router-dom';
 import './Carousel.css';
 import CarouselStacked, { type CarouselStackedProps } from './CarouselStacked';
@@ -16,7 +17,12 @@ export interface CarouselItem {
  * 'stacked' – clipboard-style vertical stack, one-direction rotation, no click-through.
  */
 type CarouselProps =
-  | { variant?: 'default'; items: CarouselItem[] }
+  | {
+      variant?: 'default';
+      items: CarouselItem[];
+      /** Optional key for remembering the current card; see useCarouselMemory. */
+      storageKey?: string;
+    }
   | ({ variant: 'stacked' } & CarouselStackedProps);
 
 interface CarouselCardView {
@@ -28,16 +34,24 @@ interface CarouselCardView {
 function Carousel(props: CarouselProps) {
   if (props.variant === 'stacked') {
     return (
-      <CarouselStacked items={props.items} boardImage={props.boardImage} clipImage={props.clipImage}>
+      <CarouselStacked
+        items={props.items}
+        boardImage={props.boardImage}
+        clipImage={props.clipImage}
+        storageKey={props.storageKey}
+      >
         {props.children}
       </CarouselStacked>
     );
   }
-  return <DefaultCarousel items={props.items} />;
+  return <DefaultCarousel items={props.items} storageKey={props.storageKey} />;
 }
 
-function DefaultCarousel({ items }: { items: CarouselItem[] }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+function DefaultCarousel({ items, storageKey }: { items: CarouselItem[]; storageKey?: string }) {
+  const [activeIndex, setActiveIndex] = useCarouselMemory(
+    items.map((item) => item.title),
+    storageKey,
+  );
   const [isAnimating, setIsAnimating] = useState(false);
   const [isNext, setIsNext] = useState(false);
   const navigate = useNavigate();

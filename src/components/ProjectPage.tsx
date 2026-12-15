@@ -6,15 +6,22 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
 import './ProjectPage.css';
+import { useRememberedSelection } from './useRememberedSelection';
 
 export interface ProjectTab {
   label: string;
   content: React.ReactNode;
 }
 
-/** Full-width tab bar, styled the same as the Vines page tabs. */
+/**
+ * Full-width tab bar, styled the same as the Vines page tabs.
+ * Remembers the open tab across navigation (see useRememberedSelection).
+ */
 export function ProjectTabs({ tabs, ariaLabel }: { tabs: ProjectTab[]; ariaLabel: string }) {
-  const [value, setValue] = React.useState(0);
+  const [value, setValue] = useRememberedSelection(
+    'tab',
+    tabs.map((tab) => tab.label),
+  );
   const idBase = ariaLabel.replace(/\s+/g, '-');
 
   return (
