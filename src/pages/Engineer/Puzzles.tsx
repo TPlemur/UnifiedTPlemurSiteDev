@@ -1,16 +1,16 @@
 import Carousel from '../../components/Carousel';
 import { ProjectHeader, ProjectTabs } from '../../components/ProjectPage';
-import SlideLidOn from '../../assets/Engineer/puzzlepics/slideLidOn.png';
-import SlideLidOff from '../../assets/Engineer/puzzlepics/slideLidOff.png';
-import SlideProto1 from '../../assets/Engineer/puzzlepics/slidePrototype1.png';
-import SlideProto2 from '../../assets/Engineer/puzzlepics/slidePrototype2.png';
-import RoundelTop from '../../assets/Engineer/puzzlepics/roundelTop.jpg';
-import RoundelBot from '../../assets/Engineer/puzzlepics/roundelBot.jpg';
-import RiddleParts from '../../assets/Engineer/puzzlepics/riddleParts.jpg';
-import RiddleSketch from '../../assets/Engineer/puzzlepics/riddleSketch.png';
-import HPadClosed from '../../assets/Engineer/puzzlepics/hPadClosed.jpg';
-import HPadOpen from '../../assets/Engineer/puzzlepics/hPadOpen.jpg';
-import HPadBack from '../../assets/Engineer/puzzlepics/hPadBack.jpg';
+import SlideLidOn from '../../assets/Engineer/puzzlepics/slideLidOn.webp';
+import SlideLidOff from '../../assets/Engineer/puzzlepics/slideLidOff.webp';
+import SlideProto1 from '../../assets/Engineer/puzzlepics/slidePrototype1.webp';
+import SlideProto2 from '../../assets/Engineer/puzzlepics/slidePrototype2.webp';
+import RoundelTop from '../../assets/Engineer/puzzlepics/roundelTop.webp';
+import RoundelBot from '../../assets/Engineer/puzzlepics/roundelBot.webp';
+import RiddleParts from '../../assets/Engineer/puzzlepics/riddleParts.webp';
+import RiddleSketch from '../../assets/Engineer/puzzlepics/riddleSketch.webp';
+import HPadClosed from '../../assets/Engineer/puzzlepics/hPadClosed.webp';
+import HPadOpen from '../../assets/Engineer/puzzlepics/hPadOpen.webp';
+import HPadBack from '../../assets/Engineer/puzzlepics/hPadBack.webp';
 
 function Puzzles() {
   const tabs = [

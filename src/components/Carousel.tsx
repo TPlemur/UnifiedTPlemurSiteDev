@@ -3,6 +3,7 @@ import { useCarouselMemory } from './useCarouselMemory';
 import { useNavigate } from 'react-router-dom';
 import './Carousel.css';
 import CarouselStacked, { type CarouselStackedProps } from './CarouselStacked';
+import Media, { isVideo } from './Media';
 
 export interface CarouselItem {
   title: string;
@@ -123,15 +124,18 @@ function DefaultCarousel({ items, storageKey }: { items: CarouselItem[]; storage
         {visibleItems.map(({ id, item, position }) => {
           const isCenter = position === 'center';
           const isHidden = position === 'hidden';
-          const backgroundImage = isCenter
-            ? `linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url(${item.image})`
-            : `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url(${item.previewImage ?? item.image})`;
+          const src = isCenter ? item.image : item.previewImage ?? item.image;
+          const shade = isCenter ? 0.35 : 0.2;
+          const video = isVideo(src);
 
-          const style: CSSProperties = {
-            backgroundImage,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          };
+          // Images are drawn as the card background; videos get a <video> layer behind the text instead.
+          const style: CSSProperties = video
+            ? {}
+            : {
+                backgroundImage: `linear-gradient(rgba(0, 0, 0, ${shade}), rgba(0, 0, 0, ${shade})), url(${src})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              };
 
           const handleCardClick = () => {
             if (isAnimating || isHidden) return;
@@ -175,6 +179,12 @@ function DefaultCarousel({ items, storageKey }: { items: CarouselItem[]; storage
               onClick={handleCardClick}
               aria-label={isCenter ? `Go to ${item.title}` : `Show ${item.title}`}
             >
+              {video && (
+                <>
+                  <Media className="carousel-card__video" src={src} playing={!isHidden} />
+                  <span className="carousel-card__shade" style={{ background: `rgba(0, 0, 0, ${shade})` }} aria-hidden="true" />
+                </>
+              )}
               <div className="carousel-card__content">
                 <h3>{item.title}</h3>
                 <p>{item.subtitle}</p>

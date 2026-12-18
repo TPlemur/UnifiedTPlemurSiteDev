@@ -1,19 +1,19 @@
 import { Link } from 'react-router-dom';
 import Carousel from '../../components/Carousel';
 import '../../components/ProjectPage.css';
-import Vines from '../../assets/Portfolio/Vines/VinesHighlights.gif';
+import Vines from '../../assets/Portfolio/Vines/VinesHighlights.mp4';
 import VinesSplash from '../../assets/Portfolio/Vines/VinesSplash.jpg';
-import QuasarEscape from '../../assets/Portfolio/QuasarEscape/QuasarEscape.gif';
-import AxisLost from '../../assets/Portfolio/AxisLost/AxisLost.gif';
-import oneButtonAssortment from '../../assets/Portfolio/OneButton/OneButtWide.gif';
+import QuasarEscape from '../../assets/Portfolio/QuasarEscape/QuasarEscape.mp4';
+import AxisLost from '../../assets/Portfolio/AxisLost/axisLost.mp4';
+import oneButtonAssortment from '../../assets/Portfolio/OneButton/OneButtWide.mp4';
 import LaForret from '../../assets/Portfolio/LaFor/LaForWide.png';
-import CurseMon from '../../assets/Portfolio/CursMon/CurseMonBlank.png'
-import toyBox from '../../assets/Portfolio/toyboxCombined.gif'
-import Grimwood from '../../assets/Portfolio/Grimwood/grimwood.gif'
-import ferrous from '../../assets/Portfolio/ferrous/FerrousHawk.gif'
+import CurseMon from '../../assets/Portfolio/CursMon/CurseMonBlank.webp'
+import toyBox from '../../assets/Portfolio/toyboxCombined.mp4'
+import Grimwood from '../../assets/Portfolio/Grimwood/grimwood.mp4'
+import ferrous from '../../assets/Portfolio/ferrous/FerrousHawk.mp4'
 
-import ElementalGif from '../../assets/Portfolio/elemental/ElementalWide.gif'
-import tempImg from '../../assets/PonderousLogo.png'
+import ElementalGif from '../../assets/Portfolio/elemental/ElementalWide.mp4'
+// import tempImg from '../../assets/PonderousLogo.webp'
 
 function Portfolio() {
   const items = [
@@ -87,13 +87,13 @@ function Portfolio() {
       image: ElementalGif,
       previewImage: ElementalGif,
     },
-    {
-      title: 'Server Admin',
-      subtitle: 'Creating a raspberry pi based server for all my data serving and 3d printing needs',
-      to: '/Portfolio/ServerAdmin',
-      image: tempImg,
-      previewImg: tempImg
-    }
+    // {
+    //   title: 'Server Admin',
+    //   subtitle: 'Creating a raspberry pi based server for all my data serving and 3d printing needs',
+    //   to: '/Portfolio/ServerAdmin',
+    //   image: tempImg,
+    //   previewImg: tempImg
+    // }
   ];
 
   // Projects without a carousel image, listed only in the plain links below the carousel.

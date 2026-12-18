@@ -1,8 +1,8 @@
 import Carousel from '../../components/Carousel';
 import { ProjectHeader, ProjectTabs, ProjectLinks } from '../../components/ProjectPage';
-import FinalCards from '../../assets/Portfolio/elemental/finalCards.jpg';
+import FinalCards from '../../assets/Portfolio/elemental/finalCards.webp';
 import Prototypes from '../../assets/Portfolio/elemental/Prototypes.jpg';
-import ElementalWide from '../../assets/Portfolio/elemental/ElementalWide.gif';
+import ElementalWide from '../../assets/Portfolio/elemental/ElementalWide.mp4';
 
 const storeLink = [
   { kind: 'store' as const, href: 'https://www.makeplayingcards.com/sell/marketplace/elemental-card-game.html', label: 'Store Link' },

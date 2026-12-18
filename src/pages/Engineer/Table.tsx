@@ -1,11 +1,11 @@
 import Carousel from '../../components/Carousel';
 import { ProjectHeader } from '../../components/ProjectPage';
-import OpenTable from '../../assets/Engineer/Table/openTable.jpg';
-import ClosedTable from '../../assets/Engineer/Table/closedTable.jpg';
-import Blueprints from '../../assets/Engineer/Table/blueprints.jpg';
-import TableCAD from '../../assets/Engineer/Table/tableCAD.png';
-import TableMold from '../../assets/Engineer/Table/tableMold.jpg';
-import TableCrown from '../../assets/Engineer/Table/tableCrown.jpg';
+import OpenTable from '../../assets/Engineer/Table/openTable.webp';
+import ClosedTable from '../../assets/Engineer/Table/closedTable.webp';
+import Blueprints from '../../assets/Engineer/Table/blueprints.webp';
+import TableCAD from '../../assets/Engineer/Table/tableCAD.webp';
+import TableMold from '../../assets/Engineer/Table/tableMold.webp';
+import TableCrown from '../../assets/Engineer/Table/tableCrown.webp';
 
 function Table() {
   const items = [

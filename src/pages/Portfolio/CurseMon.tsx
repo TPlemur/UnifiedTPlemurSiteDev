@@ -1,5 +1,5 @@
 import { ProjectHeader, TextWithMedia, ProjectLinks } from '../../components/ProjectPage';
-import CurseProducts from '../../assets/Portfolio/CursMon/curseProds.png';
+import CurseProducts from '../../assets/Portfolio/CursMon/curseProds.webp';
 
 function CurseMon() {
   return (

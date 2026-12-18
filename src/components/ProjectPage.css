@@ -32,7 +32,8 @@
   padding: 2.5rem 0 2rem;
 }
 
-.project-layout__media > img {
+.project-layout__media > img,
+.project-layout__media > video {
   width: 100%;
   height: auto;
   border-radius: 6px;
@@ -153,7 +154,8 @@
 }
 
 /* Images placed inside a text block (e.g. the Vines highlight reel) */
-.project-prose img {
+.project-prose img,
+.project-prose video {
   width: 100%;
   height: auto;
   border-radius: 6px;

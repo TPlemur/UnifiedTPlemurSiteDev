@@ -1,8 +1,8 @@
 import Carousel from '../../components/Carousel';
 import { ProjectHeader, ProjectLinks } from '../../components/ProjectPage';
-import AxisLostGif from '../../assets/Portfolio/axisLost/axisLost.gif';
-import GreyBox from '../../assets/Portfolio/axisLost/axisGreyBox.png';
-import Twine from '../../assets/Portfolio/axisLost/axisTwine.png';
+import AxisLostGif from '../../assets/Portfolio/axisLost/axisLost.mp4';
+import GreyBox from '../../assets/Portfolio/axisLost/axisGreyBox.webp';
+import Twine from '../../assets/Portfolio/axisLost/axisTwine.webp';
 
 function AxisLost() {
   const items = [

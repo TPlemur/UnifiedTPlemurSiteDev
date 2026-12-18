@@ -14,32 +14,33 @@ const vinesLinks = [
 
 
 //import pictures
-import HighlightReel from '../../assets/Portfolio/Vines/VinesHighlights.gif'
+import HighlightReel from '../../assets/Portfolio/Vines/VinesHighlights.mp4'
 // import VinesSplash from '../../assets/Portfolio/Vines/VinesSplash.jpg'
 
 //UI examples
-import HUD from '../../assets/Portfolio/Vines/HUDdemo.gif'
-// import ItemWheelCropped from '../../assets/Portfolio/Vines/ItemWheelCropped.gif'
-import ItemWheelWide from '../../assets/Portfolio/Vines/ItemWheelWide.gif'
-// import ItemWheelAndMenu from '../../assets/Portfolio/Vines/MenuAndItemWheelCombined.gif'
-import Menu from '../../assets/Portfolio/Vines/MenuExample.gif'
+import HUD from '../../assets/Portfolio/Vines/HUDdemo.mp4'
+// import ItemWheelCropped from '../../assets/Portfolio/Vines/ItemWheelCropped.mp4'
+import ItemWheelWide from '../../assets/Portfolio/Vines/ItemWheelWide.mp4'
+// import ItemWheelAndMenu from '../../assets/Portfolio/Vines/MenuAndItemWheelCombined.mp4'
+import Menu from '../../assets/Portfolio/Vines/MenuExample.mp4'
 import Outlines from '../../assets/Portfolio/Vines/OutlineComparisions.png'
 
 //Item examples
-import Scanner from '../../assets/Portfolio/Vines/ScannerSweap.gif'
-import Chirper from '../../assets/Portfolio/Vines/ChirperDeply.gif' 
-import Shield from '../../assets/Portfolio/Vines/ShieldDeploying.gif'
-import Beacon from '../../assets/Portfolio/Vines/BcnDeploy.gif'      //TODO Figure out why Beacon.gif is borked
+import Scanner from '../../assets/Portfolio/Vines/ScannerSweap.mp4'
+import Chirper from '../../assets/Portfolio/Vines/ChirperDeply.mp4' 
+import Shield from '../../assets/Portfolio/Vines/ShieldDeploying.mp4'
+import Beacon from '../../assets/Portfolio/Vines/BcnDeploy.mp4'      //TODO Figure out why Beacon.gif is borked
 
 //Vine examples
-import CamVines from '../../assets/Portfolio/Vines/CamVines.gif'
-import CubeVines from '../../assets/Portfolio/Vines/CubeVines.gif'
-import SeekerVines from '../../assets/Portfolio/Vines/SeekerVinesDemo.gif'
-import SmartVines from '../../assets/Portfolio/Vines/SmartVinesHighlighted.gif'
-import StaticVines from '../../assets/Portfolio/Vines/StaticVineCombo.gif'
-import VinnyWithVines from '../../assets/Portfolio/Vines/VinnyWithRaycastVines.gif'
-import VineWriggle from '../../assets/Portfolio/Vines/WriggleCloseUp.gif'
-import VinesOnVinny from '../../assets/Portfolio/Vines/VinesGrownOnVinny.png'
+import CamVines from '../../assets/Portfolio/Vines/CamVines.mp4'
+import CubeVines from '../../assets/Portfolio/Vines/CubeVines.mp4'
+import SeekerVines from '../../assets/Portfolio/Vines/SeekerVinesDemo.mp4'
+import SmartVines from '../../assets/Portfolio/Vines/SmartVinesHighlighted.mp4'
+import StaticVines from '../../assets/Portfolio/Vines/StaticVineCombo.mp4'
+import VinnyWithVines from '../../assets/Portfolio/Vines/VinnyWithRaycastVines.mp4'
+import VineWriggle from '../../assets/Portfolio/Vines/WriggleCloseUp.mp4'
+import VinesOnVinny from '../../assets/Portfolio/Vines/VinesGrownOnVinny.webp'
+import Media from '../../components/Media';
 
 
 interface TabPanelProps {
@@ -214,7 +215,7 @@ function Vines() {
                     <h2>UI</h2>
                     <p>Taking on a more technical artist role, I animated, rigged, and styled the in-game menu and UI.</p>
                     <ProjectLinks links={vinesLinks} />
-                    <img src={HighlightReel}></img>
+                    <Media src={HighlightReel} alt="Vines highlight reel" />
 
                 </div>
             </CustomTabPanel>

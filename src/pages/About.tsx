@@ -1,5 +1,5 @@
 import { ProjectHeader, ProjectTabs, TextWithMedia } from '../components/ProjectPage';
-import Headshot from '../assets/mainPage/thomas_headshot_granite_rotated_cropped.png';
+import Headshot from '../assets/mainPage/thomas_headshot_granite_rotated_cropped.webp';
 
 function About() {
   const tabs = [

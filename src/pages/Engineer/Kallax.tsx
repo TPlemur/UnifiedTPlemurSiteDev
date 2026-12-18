@@ -1,16 +1,16 @@
 import Carousel from '../../components/Carousel';
 import { ProjectHeader } from '../../components/ProjectPage';
-import Box1ClosedInShelf from '../../assets/Engineer/Kallax/Box1ClosedInShelf.jpg';
-import Box1OpenFull from '../../assets/Engineer/Kallax/Box1OpenFull.jpg';
-import BareShelfFull from '../../assets/Engineer/Kallax/BareShelfFull.jpg';
-import ClosedBox from '../../assets/Engineer/Kallax/ClosedBox.jpg';
-import OpenBoxEmpty from '../../assets/Engineer/Kallax/OpenBoxEmpty.jpg';
-import BareShelf from '../../assets/Engineer/Kallax/BareShelf.jpg';
-import Box2OpenInShelf from '../../assets/Engineer/Kallax/Box2OpenInShelf.jpg';
-import Box2OpenFull from '../../assets/Engineer/Kallax/Box2OpenFull.jpg';
-import Box2OpenHandleOpen from '../../assets/Engineer/Kallax/Box2OpenHandleOpen.jpg';
-import Box2OutClosed from '../../assets/Engineer/Kallax/Box2OutClosed.jpg';
-import Box2ClosedInShelf from '../../assets/Engineer/Kallax/Box2ClosedInShelf.jpg';
+import Box1ClosedInShelf from '../../assets/Engineer/Kallax/Box1ClosedInShelf.webp';
+import Box1OpenFull from '../../assets/Engineer/Kallax/Box1OpenFull.webp';
+import BareShelfFull from '../../assets/Engineer/Kallax/BareShelfFull.webp';
+import ClosedBox from '../../assets/Engineer/Kallax/ClosedBox.webp';
+import OpenBoxEmpty from '../../assets/Engineer/Kallax/OpenBoxEmpty.webp';
+import BareShelf from '../../assets/Engineer/Kallax/BareShelf.webp';
+import Box2OpenInShelf from '../../assets/Engineer/Kallax/Box2OpenInShelf.webp';
+import Box2OpenFull from '../../assets/Engineer/Kallax/Box2OpenFull.webp';
+import Box2OpenHandleOpen from '../../assets/Engineer/Kallax/Box2OpenHandleOpen.webp';
+import Box2OutClosed from '../../assets/Engineer/Kallax/Box2OutClosed.webp';
+import Box2ClosedInShelf from '../../assets/Engineer/Kallax/Box2ClosedInShelf.webp';
 
 // TODO: replace placeholder text and captions.
 function Kallax() {

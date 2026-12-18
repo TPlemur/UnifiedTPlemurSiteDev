@@ -1,11 +1,12 @@
 import Carousel from '../../components/Carousel';
 import { ProjectHeader, ProjectTabs, TextWithMedia, Embed, ProjectLinks } from '../../components/ProjectPage';
-import FerrousHawk from '../../assets/Portfolio/ferrous/FerrousHawk.gif';
-import MiroOne from '../../assets/Portfolio/ferrous/FerrousMiroOne.PNG?url';
-import MiroTwo from '../../assets/Portfolio/ferrous/FerrousMiroTwo.PNG?url';
-import MiroThree from '../../assets/Portfolio/ferrous/FerrousMiroThree.PNG?url';
-import MiroFour from '../../assets/Portfolio/ferrous/FerrousMiroFour.PNG?url';
-import ElementalProto from '../../assets/Portfolio/ferrous/ferrousComProto.PNG?url';
+import FerrousHawk from '../../assets/Portfolio/ferrous/FerrousHawk.mp4';
+import MiroOne from '../../assets/Portfolio/ferrous/FerrousMiroOne.webp';
+import MiroTwo from '../../assets/Portfolio/ferrous/FerrousMiroTwo.webp';
+import MiroThree from '../../assets/Portfolio/ferrous/FerrousMiroThree.webp';
+import MiroFour from '../../assets/Portfolio/ferrous/FerrousMiroFour.webp';
+import ElementalProto from '../../assets/Portfolio/ferrous/ferrousComProto.webp';
+import Media from '../../components/Media';
 
 const links = [
   { kind: 'github' as const, href: 'https://github.com/jktemple/Jam-3-Collective-32' },
@@ -24,7 +25,7 @@ function Ferrous() {
     {
       label: 'Final Prototype',
       content: (
-        <TextWithMedia media={<img src={FerrousHawk} alt="Ferrous Hawk gameplay" />}>
+        <TextWithMedia media={<Media src={FerrousHawk} alt="Ferrous Hawk gameplay" />}>
           <div className="project-prose">
             <h2>The Result</h2>
             <p>The game we ended up with does a good job of demonstrating the mechanics of the initial design.</p>

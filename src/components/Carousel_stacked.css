@@ -227,7 +227,8 @@
   gap: 4px;
 }
 
-.stacked-carousel__gallery img {
+.stacked-carousel__gallery img,
+.stacked-carousel__gallery video {
   min-width: 0;
   min-height: 0;
 }

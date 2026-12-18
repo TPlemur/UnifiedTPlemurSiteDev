@@ -1,8 +1,8 @@
 import Carousel from '../../components/Carousel';
 import { ProjectHeader } from '../../components/ProjectPage';
-import FrcClimb from '../../assets/Engineer/Robotics/frcClimb.jpg';
-import FrcGear from '../../assets/Engineer/Robotics/frcGear.jpg';
-import FrcTrain from '../../assets/Engineer/Robotics/frcTrain.jpg';
+import FrcClimb from '../../assets/Engineer/Robotics/frcClimb.webp';
+import FrcGear from '../../assets/Engineer/Robotics/frcGear.webp';
+import FrcTrain from '../../assets/Engineer/Robotics/frcTrain.webp';
 
 function Robotics() {
   const items = [

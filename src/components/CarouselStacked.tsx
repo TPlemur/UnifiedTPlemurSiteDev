@@ -10,13 +10,14 @@ import {
 import defaultBoardImage from '../assets/clipboard/board.webp';
 import defaultClipImage from '../assets/clipboard/clip.webp';
 import './Carousel_stacked.css';
+import Media from './Media';
 import { useCarouselMemory } from './useCarouselMemory';
 
 /**
  * A page on the clipboard. No link: the stacked carousel has no click-through.
  *
  * Text: give `subtitle` (plain text) or `body` (formatted JSX: paragraphs, lists, bold...).
- * Media: give `image` (one picture/GIF) or `media` (any JSX: a <video>, a <CarouselGallery>...),
+ * Media: give `image` (one picture, GIF or MP4) or `media` (any JSX: a <video>, a <CarouselGallery>...),
  * shown in the same 16:9 frame. Leave both out for a text-only page.
  */
 export interface StackedCarouselItem {
@@ -26,7 +27,7 @@ export interface StackedCarouselItem {
   subtitle?: string;
   /** Formatted description, used instead of `subtitle`. */
   body?: ReactNode;
-  /** A single image or GIF. Ignored if `media` is given. */
+  /** A single image, GIF or MP4 (MP4s loop silently like a GIF). Ignored if `media` is given. */
   image?: string;
   /** Optional lighter image shown while the page is behind the top page (with `image` only). */
   previewImage?: string;
@@ -43,7 +44,7 @@ export function CarouselGallery({ images }: { images: string[] }) {
   return (
     <div className="stacked-carousel__gallery" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
       {images.map((src, index) => (
-        <img key={index} src={src} alt="" draggable={false} />
+        <Media key={index} src={src} />
       ))}
     </div>
   );
@@ -228,10 +229,9 @@ function CarouselStacked({
                 ) : (
                   item.image && (
                     <div className="stacked-carousel__media">
-                      <img
+                      <Media
                         src={isFront || slot === 'exiting' ? item.image : item.previewImage ?? item.image}
-                        alt=""
-                        draggable={false}
+                        playing={isFront}
                       />
                     </div>
                   )

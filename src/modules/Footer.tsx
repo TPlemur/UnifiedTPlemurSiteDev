@@ -1,4 +1,4 @@
-import lemurLogo from '../assets/PonderousLogo.png'
+import lemurLogo from '../assets/PonderousLogo.webp'
 import resumePdf from '../assets/Thomas Price Resume.pdf?url'
 import './Footer.css'
 import { Link } from 'react-router-dom';

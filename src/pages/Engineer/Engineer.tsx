@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import Carousel from '../../components/Carousel';
-import HiddenPad from '../../assets/Engineer/puzzlepics/hPadOpen.jpg';
-import FrcClimb from '../../assets/Engineer/Robotics/frcClimb.jpg';
-import OpenTable from '../../assets/Engineer/Table/openTable.jpg';
-import KallaxPhoto from '../../assets/Engineer/Kallax/ClosedBox.jpg';
+import HiddenPad from '../../assets/Engineer/puzzlepics/hPadOpen.webp';
+import FrcClimb from '../../assets/Engineer/Robotics/frcClimb.webp';
+import OpenTable from '../../assets/Engineer/Table/openTable.webp';
+import KallaxPhoto from '../../assets/Engineer/Kallax/ClosedBox.webp';
 import '../../components/ProjectPage.css';
 
 function Engineer() {
